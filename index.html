@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>William Doonan</title>
   <style>
+    :root { --navy: #1f3a5f; }
     body {
       font-family: Georgia, "Times New Roman", serif;
       max-width: 700px;
@@ -15,31 +16,55 @@
       background: #fdfdfb;
     }
     header {
-      border-bottom: 1px solid #ccc;
-      padding-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 20px;
       margin-bottom: 32px;
     }
-    h1 { margin: 0; font-size: 2em; }
-    .subtitle { margin: 4px 0 0; color: #666; }
-    nav { margin-top: 12px; }
-    nav a { margin-right: 16px; }
+    .photo {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      padding: 3px;
+      background: #fdfdfb;
+      border: 2px solid var(--navy);
+    }
+    h1 { margin: 0; font-size: 2em; line-height: 1.2; }
+    .subtitle { margin: 4px 0 0; color: #555; }
+    .email { margin: 2px 0 0; font-size: 0.95em; }
+    nav { margin-top: 10px; }
+    nav a {
+      margin-right: 18px;
+      font-variant: small-caps;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    nav a:hover { text-decoration: underline; }
     h2 {
       font-size: 1.3em;
-      border-bottom: 1px solid #eee;
+      color: var(--navy);
+      border-bottom: 1px solid #e3e6ea;
       padding-bottom: 4px;
       margin-top: 40px;
     }
     h3 { margin-bottom: 4px; }
     .meta { color: #666; font-size: 0.9em; margin-top: 0; }
-    a { color: #1a4d8f; }
-    .photo {
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      margin: 8px 0 16px;
+    a { color: var(--navy); }
+    .paper + .paper {
+      border-top: 1px solid #eee;
+      margin-top: 28px;
+      padding-top: 4px;
     }
+    .pdf {
+      font-variant: small-caps;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .pdf:hover { text-decoration: underline; }
     footer {
       margin-top: 60px;
       font-size: 0.85em;
@@ -47,26 +72,32 @@
       border-top: 1px solid #eee;
       padding-top: 12px;
     }
+    @media (max-width: 520px) {
+      header { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>William Doonan</h1>
-    <p class="subtitle">Finance &amp; Classics · Wake Forest University</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#research">Research Paper</a>
-      <a href="#rhetorical">Rhetorical Paper</a>
-      <a href="#critical">Critical Reflection</a>
-    </nav>
+    <img class="photo" src="photo.jpg" alt="William Doonan">
+    <div>
+      <h1>William Doonan</h1>
+      <p class="subtitle">Finance at Wake Forest University · Student of the classics</p>
+      <p class="email"><a href="mailto:doonww26@wfu.edu">doonww26@wfu.edu</a></p>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#writing">Writing</a>
+      </nav>
+    </div>
   </header>
 
   <section id="about">
     <h2>About Me</h2>
-    <img class="photo" src="photo.jpg" alt="William Doonan">
     <p>
-      I'm a freshman at Wake Forest majoring in Finance.
+      I'm a freshman at Wake Forest studying Finance. Outside of class I'm
+      involved in the case competition club, where we research companies and
+      pitch them to judges.
     </p>
     <p>
       I also read a lot of the classics: Homer, Virgil, Sophocles, Seneca and
@@ -76,48 +107,49 @@
     </p>
   </section>
 
-  <section id="research">
-    <h2>Research Paper</h2>
-    <h3>Breaking From the Classics? Progressive Education and the Ancient Tradition</h3>
-    <p class="meta">Writing 111 · Fall 2026</p>
-    <p>
-      Classics are disappearing from American schools, and progressive education
-      usually gets the credit (or the blame). In this paper I ask whether
-      progressives like John Dewey really broke from the classical tradition, or
-      whether they reshaped its ideas while claiming to reject them. I argue that
-      what they actually broke from was 19th-century American classicism, like
-      the idea that Latin was mainly "mental discipline." In doing that, they
-      ended up closer to the ancient tradition than the classicists they were
-      replacing.
-    </p>
-    <p><a href="research-paper.pdf">Read the full paper (PDF)</a></p>
-  </section>
+  <section id="writing">
+    <h2>Writing</h2>
 
-  <section id="rhetorical">
-    <h2>Rhetorical Paper</h2>
-    <h3>Selling the College Experience: A Rhetorical Analysis of a University Homepage</h3>
-    <p class="meta">Writing 111 · Fall 2026</p>
-    <p>
-      A university homepage is one of the first things a future student sees,
-      and every part of it is built to persuade. In this paper I break down how
-      one homepage uses images, word choice and layout to make an argument about
-      who the school is and who belongs there. I look at who the page is really
-      written for, and at what it chooses to show and what it leaves out.
-    </p>
-    <p><a href="rhetorical-paper.pdf">Read the full paper (PDF)</a></p>
-  </section>
+    <div class="paper">
+      <h3>Breaking From the Classics? Progressive Education and the Ancient Tradition</h3>
+      <p class="meta">Research Paper · Writing 111 · Fall 2026</p>
+      <p>
+        Classics are disappearing from American schools, and progressive education
+        usually gets the credit (or the blame). In this paper I ask whether
+        progressives like John Dewey really broke from the classical tradition, or
+        whether they reshaped its ideas while claiming to reject them. I argue that
+        what they actually broke from was 19th-century American classicism, like
+        the idea that Latin was mainly "mental discipline." In doing that, they
+        ended up closer to the ancient tradition than the classicists they were
+        replacing.
+      </p>
+      <p><a class="pdf" href="research-paper.pdf" download>Download PDF ↓</a></p>
+    </div>
 
-  <section id="critical">
-    <h2>Critical Reflection</h2>
-    <h3>Critical Reflection: Turning a Web into a Line</h3>
-    <p class="meta">Writing 111 · Fall 2026</p>
-    <p>
-      A look back at my first semester of college writing. My ideas form as a
-      web long before they become a line, so most of this piece is about turning
-      that web into an argument someone else can follow. I also reflect on
-      building this website and on how AI has changed the way I write.
-    </p>
-    <p><a href="critical-reflection.pdf">Read the full paper (PDF)</a></p>
+    <div class="paper">
+      <h3>Selling the College Experience: A Rhetorical Analysis of a University Homepage</h3>
+      <p class="meta">Rhetorical Analysis · Writing 111 · Fall 2026</p>
+      <p>
+        A university homepage is one of the first things a future student sees,
+        and every part of it is built to persuade. In this paper I break down how
+        one homepage uses images, word choice and layout to make an argument about
+        who the school is and who belongs there. I look at who the page is really
+        written for, and at what it chooses to show and what it leaves out.
+      </p>
+      <p><a class="pdf" href="rhetorical-paper.pdf" download>Download PDF ↓</a></p>
+    </div>
+
+    <div class="paper">
+      <h3>Critical Reflection: Turning a Web into a Line</h3>
+      <p class="meta">Critical Reflection · Writing 111 · Fall 2026</p>
+      <p>
+        A look back at my first semester of college writing. My ideas form as a
+        web long before they become a line, so most of this piece is about turning
+        that web into an argument someone else can follow. I also reflect on
+        building this website and on how AI has changed the way I write.
+      </p>
+      <p><a class="pdf" href="critical-reflection.pdf" download>Download PDF ↓</a></p>
+    </div>
   </section>
 
   <footer>

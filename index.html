@@ -43,7 +43,9 @@
       letter-spacing: 0.05em;
       text-decoration: none;
     }
-    nav a:hover { text-decoration: underline; }
+    nav a:hover { border-bottom-color: #b8c3d1; }
+    nav a { border-bottom: 2px solid transparent; padding-bottom: 2px; }
+    nav a.active { border-bottom-color: var(--navy); }
     h2 {
       font-size: 1.3em;
       color: var(--navy);
@@ -92,6 +94,7 @@
     </div>
   </header>
 
+  <main>
   <section id="about">
     <h2>About Me</h2>
     <p>
@@ -107,9 +110,9 @@
     <p>
       I designed this site as a home for some of my writing from my first
       semester at Wake Forest. Most of what I write ends up buried in a folder,
-      so this is where I put the pieces I want people to actually read. Below
-      you'll find a short summary of each paper, with a PDF if you'd like to
-      read the whole thing. It's a small collection for now, but I plan to add
+      so this is where I put the pieces I want people to actually read. Under
+      <a href="#writing">Writing</a>, you'll find a short summary of each paper,
+      with a PDF if you'd like to read the whole thing. It's a small collection for now, but I plan to add
       to it as I go.
     </p>
   </section>
@@ -159,9 +162,27 @@
     </div>
   </section>
 
+  </main>
+
   <footer>
     © 2026 William Doonan
   </footer>
+
+  <script>
+    var tabs = ["about", "writing"];
+    function showTab() {
+      var id = location.hash.slice(1);
+      if (tabs.indexOf(id) === -1) id = "about";
+      tabs.forEach(function (t) {
+        document.getElementById(t).hidden = (t !== id);
+        document.querySelector('nav a[href="#' + t + '"]')
+          .classList.toggle("active", t === id);
+      });
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", showTab);
+    showTab();
+  </script>
 
 </body>
 </html>
